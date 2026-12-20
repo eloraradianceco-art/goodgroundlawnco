@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- EDIT: title, description and canonical URL (see README) -->
+<title>Good Ground Lawn Co. | Premium Lawn Care in Ocean Springs, Gulfport &amp; Biloxi, MS</title>
+<meta name="description" content="Premium lawn care on the Mississippi Gulf Coast. Same crew, same day, sharp edges every visit. Year-round plans, leaf cleanup, pine straw and seasonal services. Free walk-through quotes.">
+<link rel="canonical" href="https://eloraradianceco-art.github.io/goodgroundlawnco/">
+<meta name="theme-color" content="#1f3d2b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Good Ground Lawn Co. | Faithful work. Good ground.">
+<meta property="og:description" content="Premium lawn care for Ocean Springs, Gulfport, Biloxi and the Mississippi Gulf Coast. Free walk-through quotes.">
+<meta property="og:url" content="https://eloraradianceco-art.github.io/goodgroundlawnco/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f3d2b'/%3E%3Cpath d='M32 46V26' stroke='%23f6f1e7' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M32 30c0-8 6-13 14-13 0 8-6 13-14 13zM32 34c0-7-5-11-12-11 0 7 5 11 12 11z' fill='%23c9a24a'/%3E%3Cpath d='M14 48h36' stroke='%23f6f1e7' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#1f3d2b; --moss:#3f6b45; --leaf:#5c8a4f; --cream:#f6f1e7; --paper:#fffdf8;
+    --gold:#c9a24a; --ink:#1b1f1a; --muted:#5b6358; --line:#e3dccd;
+    --radius:16px; --shadow:0 10px 30px rgba(31,61,43,.10);
+    --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6;font-size:17px}
+  img{max-width:100%}
+  a{color:var(--moss)}
+  h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0 0 .5em;color:var(--green)}
+  h1{font-size:clamp(2.3rem,6vw,4rem)}
+  h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+  h3{font-size:1.3rem}
+  p{margin:0 0 1em}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .skip{position:absolute;left:-999px}
+  .skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:100}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--leaf);margin-bottom:.6em}
+  section{padding:84px 0}
+  .lead{font-size:1.15rem;color:var(--muted);max-width:640px}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:1rem;font-family:var(--sans)}
+  .btn-primary{background:var(--gold);color:var(--ink)}
+  .btn-primary:hover{background:#d8b45c}
+  .btn-ghost{border-color:rgba(246,241,231,.6);color:var(--cream)}
+  .btn-ghost:hover{background:rgba(246,241,231,.1)}
+  .btn-dark{background:var(--green);color:var(--cream)}
+  .btn-dark:hover{background:var(--moss)}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,253,248,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--green);font-family:var(--serif);font-weight:700;font-size:1.2rem}
+  .brand svg{width:38px;height:38px;flex:none}
+  .links{display:flex;gap:24px;align-items:center}
+  .links a{text-decoration:none;color:var(--ink);font-weight:500;font-size:.95rem}
+  .links a:hover{color:var(--moss)}
+  .nav .btn{padding:10px 18px}
+  .menu-btn{display:none;background:none;border:0;padding:8px;cursor:pointer}
+  .menu-btn span{display:block;width:24px;height:2px;background:var(--green);margin:5px 0}
+  @media (max-width:860px){
+    .links{display:none;position:absolute;top:70px;left:0;right:0;background:var(--paper);flex-direction:column;align-items:flex-start;padding:16px 20px 24px;border-bottom:1px solid var(--line)}
+    .links.open{display:flex}
+    .menu-btn{display:block}
+    .nav .call-top{display:none}
+  }
+
+  /* Hero */
+  .hero{position:relative;color:var(--cream);padding:110px 0 96px;overflow:hidden;
+    background:
+      linear-gradient(180deg,rgba(20,40,28,.55),rgba(20,40,28,.85)),
+      repeating-linear-gradient(115deg,#2e5636 0 70px,#3a6942 70px 140px);}
+  .hero h1{color:var(--cream);max-width:760px}
+  .hero p.lead{color:#dfe8d8}
+  .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+  .chips li{background:rgba(246,241,231,.12);border:1px solid rgba(246,241,231,.25);padding:6px 14px;border-radius:999px;font-size:.9rem}
+
+  /* Offer banner */
+  .offer{background:var(--gold);color:var(--ink);text-align:center;padding:14px 20px;font-weight:600}
+  .offer a{color:var(--ink)}
+
+  /* Standard */
+  .grid{display:grid;gap:20px}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+  .card .num{font-family:var(--serif);color:var(--gold);font-size:1.6rem;font-weight:700}
+  .standard{background:var(--cream)}
+
+  /* Plans */
+  .plans{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:stretch;margin-top:36px}
+  .plan{display:flex;flex-direction:column;position:relative}
+  .plan.featured{border:2px solid var(--green);transform:translateY(-6px)}
+  .badge{position:absolute;top:-13px;left:24px;background:var(--green);color:var(--cream);font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+  .price{font-family:var(--serif);font-size:2.6rem;color:var(--green);font-weight:700;line-height:1}
+  .price small{font-family:var(--sans);font-size:1rem;color:var(--muted);font-weight:500}
+  .plan ul{padding-left:1.1em;margin:18px 0 24px;flex:1}
+  .plan li{margin-bottom:6px}
+  .fine{font-size:.9rem;color:var(--muted)}
+
+  /* Seasonal */
+  .seasonal{background:var(--green);color:var(--cream)}
+  .seasonal h2,.seasonal h3{color:var(--cream)}
+  .seasonal .lead{color:#cfdcc8}
+  .svc{background:rgba(246,241,231,.07);border:1px solid rgba(246,241,231,.18);border-radius:var(--radius);padding:22px}
+  .svc .tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--gold);color:var(--ink);padding:3px 10px;border-radius:999px;margin-bottom:10px}
+  .svc p{color:#dbe5d4;margin:0}
+
+  /* Steps */
+  .steps{counter-reset:s;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:30px}
+  .step{padding-top:8px}
+  .step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--green);color:var(--cream);font-family:var(--serif);font-weight:700;font-size:1.2rem;margin-bottom:14px}
+
+  /* About */
+  .about{background:var(--cream)}
+  .about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}
+  @media (max-width:860px){.about-grid{grid-template-columns:1fr}}
+  blockquote{margin:0;padding:28px;border-left:4px solid var(--gold);background:#fff;border-radius:0 var(--radius) var(--radius) 0;font-family:var(--serif);font-size:1.25rem;color:var(--green)}
+  blockquote cite{display:block;margin-top:12px;font-family:var(--sans);font-size:.9rem;font-style:normal;color:var(--muted)}
+  .areas{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:18px 0 0}
+  .areas li{background:#fff;border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:.92rem}
+
+  /* FAQ */
+  details{border-bottom:1px solid var(--line);padding:18px 0}
+  summary{cursor:pointer;font-weight:600;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:1.4rem;color:var(--moss);line-height:1}
+  details[open] summary::after{content:"\2013"}
+  details p{margin:12px 0 0;color:var(--muted)}
+
+  /* Quote form */
+  .quote{background:var(--paper)}
+  .quote-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:48px}
+  @media (max-width:860px){.quote-grid{grid-template-columns:1fr}}
+  form{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:560px){.row{grid-template-columns:1fr}}
+  label{display:block;font-weight:600;font-size:.92rem;margin-bottom:6px}
+  input,select,textarea{width:100%;padding:12px 14px;border:1px solid #cfc7b6;border-radius:10px;font:inherit;font-size:1rem;background:#fff;color:var(--ink)}
+  textarea{min-height:110px;resize:vertical}
+  .field{margin-bottom:16px}
+  .hp{position:absolute;left:-5000px}
+  .form-msg{margin-top:14px;font-weight:600}
+  .contact-list{list-style:none;padding:0;margin:20px 0}
+  .contact-list li{margin-bottom:10px}
+  .contact-list a{font-weight:600;text-decoration:none}
+
+  footer{background:var(--ink);color:#c8cfc4;padding:44px 0;font-size:.92rem}
+  footer a{color:#e7dfcd}
+  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+
+  /* Mobile call bar */
+  .callbar{display:none}
+  @media (max-width:860px){
+    .callbar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:60;gap:8px;padding:10px;background:rgba(255,253,248,.97);border-top:1px solid var(--line)}
+    .callbar a{flex:1;justify-content:center}
+    body{padding-bottom:72px}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Good Ground Lawn Co. home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1f3d2b"/><path d="M32 46V26" stroke="#f6f1e7" stroke-width="4" stroke-linecap="round"/><path d="M32 30c0-8 6-13 14-13 0 8-6 13-14 13zM32 34c0-7-5-11-12-11 0 7 5 11 12 11z" fill="#c9a24a"/><path d="M14 48h36" stroke="#f6f1e7" stroke-width="4" stroke-linecap="round"/></svg>
+      <span data-biz="name">Good Ground Lawn Co.</span>
+    </a>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="#standard">Our Standard</a>
+      <a href="#plans">Plans</a>
+      <a href="#seasonal">Seasonal</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-dark" href="#quote">Free Quote</a>
+    </nav>
+    <a class="btn btn-primary call-top" data-biz="tel-link" href="tel:+12285550123">Call <span data-biz="phone">(228) 555-0123</span></a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="links"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <p class="eyebrow" style="color:var(--gold)">Mississippi Gulf Coast lawn care</p>
+      <h1>Faithful work.<br>Good ground.</h1>
+      <p class="lead">Premium lawn care for Ocean Springs, Gulfport, Biloxi and the surrounding Coast. Same crew, same day, sharp edges every visit, and a yard you never have to think about.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#quote">Get a free quote</a>
+        <a class="btn btn-ghost" data-biz="tel-link" href="tel:+12285550123">Call <span data-biz="phone">(228) 555-0123</span></a>
+      </div>
+      <ul class="chips">
+        <li>Locally owned</li>
+        <li>Free walk-through quotes</li>
+        <li>Year-round plans</li>
+        <li data-biz="insured-chip" hidden>Fully insured</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="offer" data-biz="offer">Founding Client offer: 10% off your first season. Limited spots on each route. <a href="#quote">Claim yours</a></div>
+
+  <section class="standard" id="standard">
+    <div class="wrap">
+      <p class="eyebrow">The Good Ground Standard</p>
+      <h2>What premium means here</h2>
+      <p class="lead">Every plan comes with the same promise. Put it in writing, then keep it every week.</p>
+      <div class="grid g3" style="margin-top:32px">
+        <div class="card"><div class="num">01</div><h3>Same crew, same day</h3><p>Your yard gets a regular service day and people who know it.</p></div>
+        <div class="card"><div class="num">02</div><h3>You always know</h3><p>A text when we're on the way and a photo when we finish.</p></div>
+        <div class="card"><div class="num">03</div><h3>Edges every visit</h3><p>Hard edges on drives and walks every visit, not every other.</p></div>
+        <div class="card"><div class="num">04</div><h3>A clean cut</h3><p>Sharpened blades and alternating patterns for healthy, even turf.</p></div>
+        <div class="card"><div class="num">05</div><h3>Nothing left behind</h3><p>No clippings on driveways, walks, patios or in the pool.</p></div>
+        <div class="card"><div class="num">06</div><h3>Rain plans, not excuses</h3><p>Weather delays rescheduled within 48 hours, with a heads-up.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="plans">
+    <div class="wrap">
+      <p class="eyebrow">Year-round plans</p>
+      <h2>Simple monthly pricing</h2>
+      <p class="lead">One flat monthly price, 12 months a year, on autopay. Weekly service in the growing season, biweekly in winter.</p>
+      <div class="grid plans">
+        <article class="card plan">
+          <h3>Essential</h3>
+          <div class="price">$130<small>/mo</small></div>
+          <ul>
+            <li>Mow, string trim and hard edge</li>
+            <li>Blow off all hard surfaces</li>
+            <li>Biweekly visits year-round</li>
+          </ul>
+          <a class="btn btn-dark" href="#quote" data-plan="Essential">Choose Essential</a>
+        </article>
+        <article class="card plan featured">
+          <span class="badge">Most popular</span>
+          <h3>Signature</h3>
+          <div class="price">$215<small>/mo</small></div>
+          <ul>
+            <li>Everything in Essential</li>
+            <li>Weekly visits March through November</li>
+            <li>Hand weeding in beds</li>
+            <li>Shrub trimming twice a year</li>
+            <li>Winter leaf cleanup on visits</li>
+          </ul>
+          <a class="btn btn-primary" href="#quote" data-plan="Signature">Choose Signature</a>
+        </article>
+        <article class="card plan">
+          <h3>Estate</h3>
+          <div class="price">$295<small>/mo</small></div>
+          <ul>
+            <li>Everything in Signature</li>
+            <li>Monthly hedge detailing</li>
+            <li>Priority storm cleanup</li>
+            <li>Quarterly yard walk-through</li>
+          </ul>
+          <a class="btn btn-dark" href="#quote" data-plan="Estate">Choose Estate</a>
+        </article>
+      </div>
+      <p class="fine" style="margin-top:22px">Prices shown are for a typical 1/4-acre lot. Smaller and larger lots are priced after a free walk-through. Individual cuts start at $45. HOA and commercial properties get a custom proposal.</p>
+    </div>
+  </section>
+
+  <section class="seasonal" id="seasonal">
+    <div class="wrap">
+      <p class="eyebrow" style="color:var(--gold)">Seasonal and add-on services</p>
+      <h2>Your yard doesn't stop in winter. Neither do we.</h2>
+      <p class="lead">Book any of these on their own or add them to your plan.</p>
+      <div class="grid g3" style="margin-top:32px">
+        <!-- EDIT: delete any service card you don't offer yet -->
+        <div class="svc"><span class="tag">Booking now</span><h3>Leaf cleanup and haul-off</h3><p>Lawns, beds and hard surfaces cleared, with debris hauled away.</p></div>
+        <div class="svc"><span class="tag">Booking now</span><h3>Pine straw</h3><p>Fresh, evenly spread pine straw for clean, finished beds.</p></div>
+        <div class="svc"><span class="tag">Booking now</span><h3>Christmas light takedown</h3><p>Lights taken down safely, sorted and boxed for next year.</p></div>
+        <div class="svc"><h3>Spring Kickoff package</h3><p>Debris clear, bed cleanup, pine straw and your first cut, booked before green-up.</p></div>
+        <div class="svc"><h3>Pressure washing</h3><p>Driveways, walks and patios brought back to clean concrete.</p></div>
+        <div class="svc"><h3>Shrub and hedge pruning</h3><p>Dormant-season shaping so hedges come back full in spring.</p></div>
+        <div class="svc"><h3>Gutter cleaning</h3><p>Single-story gutters cleared before the next big Gulf storm.</p></div>
+        <div class="svc"><h3>Storm debris cleanup</h3><p>Limbs and debris cleared fast after wind and storms.</p></div>
+        <div class="svc"><h3>Holiday light installation</h3><p>Rooflines and shrubs lit for the season. Booking opens each fall.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2>Four steps to a yard you don't think about</h2>
+      <div class="grid steps">
+        <div class="step"><h3>Request a quote</h3><p>Fill out the form or call. Takes two minutes.</p></div>
+        <div class="step"><h3>Free walk-through</h3><p>We see your property in person, so the price is right the first time.</p></div>
+        <div class="step"><h3>Pick your plan</h3><p>Choose a plan, set up autopay, and get your service day.</p></div>
+        <div class="step"><h3>Same day, every week</h3><p>We show up, do it right, and send a photo when we're done.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div>
+        <p class="eyebrow">About us</p>
+        <h2>Built on good ground</h2>
+        <p><span data-biz="name">Good Ground Lawn Co.</span> is a locally owned lawn care company on the Mississippi Gulf Coast. We started it on a simple idea: do honest work, charge a fair price, and treat every yard like it belongs to someone we care about.</p>
+        <p>Our name comes from the parable of the sower, where seed planted on good ground grows and bears fruit. We work to be that kind of company for our customers and our community.</p>
+        <p><strong>Proudly serving:</strong></p>
+        <ul class="areas" data-biz="areas">
+          <li>Ocean Springs</li><li>Gulfport</li><li>Biloxi</li><li>D'Iberville</li><li>Long Beach</li><li>Gautier</li><li>Vancleave</li>
+        </ul>
+      </div>
+      <blockquote>
+        "And whatsoever ye do, do it heartily, as to the Lord, and not unto men."
+        <cite>Colossians 3:23 (KJV)</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap" style="max-width:820px">
+      <p class="eyebrow">Questions</p>
+      <h2>Frequently asked</h2>
+      <details><summary>What's included in every visit?</summary><p>Mowing, string trimming around obstacles, hard edging on drives and walks, and blowing off every hard surface. Signature and Estate plans add bed weeding, shrub care and more.</p></details>
+      <details><summary>Do I have to sign a contract?</summary><p>Plans are 12 months on autopay, so your price stays flat through winter. You can cancel with 30 days' notice. One-time cuts and seasonal services need no plan.</p></details>
+      <details><summary>Do you work in the winter?</summary><p>Yes. Plans switch to biweekly visits in winter, and we offer leaf cleanup, pine straw, light takedown and other seasonal services.</p></details>
+      <details><summary>Do you spray weeds?</summary><p>Not at this time. We hand-pull weeds in beds on Signature and Estate plans. Herbicide applications require a state license, and we follow the rules.</p></details>
+      <details><summary>What if it rains on my service day?</summary><p>We reschedule within 48 hours and text you the new time.</p></details>
+      <details><summary>Do I need to be home?</summary><p>No. Just leave gates unlocked and pets inside on your service day. We'll text when we're on the way and when we're done.</p></details>
+      <details><summary>Do you service HOAs and businesses?</summary><p>Yes. Request a quote and we'll walk the property and send a written proposal with scope, schedule and monthly pricing.</p></details>
+    </div>
+  </section>
+
+  <section class="quote" id="quote">
+    <div class="wrap quote-grid">
+      <div>
+        <p class="eyebrow">Free quote</p>
+        <h2>Let's take a look at your yard</h2>
+        <p class="lead">Tell us a little about your property and we'll set up a free walk-through, usually within two business days.</p>
+        <ul class="contact-list">
+          <li>Call or text: <a data-biz="tel-link" href="tel:+12285550123"><span data-biz="phone">(228) 555-0123</span></a></li>
+          <li>Email: <a data-biz="email-link" href="mailto:hello@example.com"><span data-biz="email">hello@example.com</span></a></li>
+        </ul>
+      </div>
+      <form id="quote-form" novalidate>
+        <div class="row">
+          <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required></div>
+        </div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+        <div class="field"><label for="f-address">Property address or neighborhood</label><input id="f-address" name="address" autocomplete="street-address" required></div>
+        <div class="row">
+          <div class="field"><label for="f-service">What are you interested in?</label>
+            <select id="f-service" name="service">
+              <option>Signature plan</option><option>Essential plan</option><option>Estate plan</option>
+              <option>One-time cut</option><option>Leaf cleanup</option><option>Pine straw</option>
+              <option>Christmas light takedown</option><option>Spring Kickoff package</option>
+              <option>Pressure washing</option><option>HOA or commercial property</option><option>Something else</option>
+            </select>
+          </div>
+          <div class="field"><label for="f-lot">Approximate lot size</label>
+            <select id="f-lot" name="lot_size">
+              <option>Not sure</option><option>Up to 1/8 acre</option><option>About 1/4 acre</option>
+              <option>About 1/3 acre</option><option>About 1/2 acre</option><option>1 acre or more</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label for="f-msg">Anything we should know?</label><textarea id="f-msg" name="message" placeholder="Gates, pets, problem areas, best time to reach you..."></textarea></div>
+        <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn btn-primary" type="submit">Request my free quote</button>
+        <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <strong data-biz="name" style="color:#fff">Good Ground Lawn Co.</strong><br>
+      Premium lawn care on the Mississippi Gulf Coast<br>
+      <a data-biz="tel-link" href="tel:+12285550123"><span data-biz="phone">(228) 555-0123</span></a> &middot;
+      <a data-biz="email-link" href="mailto:hello@example.com"><span data-biz="email">hello@example.com</span></a>
+    </div>
+    <div>&copy; <span id="year">2026</span> <span data-biz="name">Good Ground Lawn Co.</span> All rights reserved.</div>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="btn btn-dark" data-biz="tel-link" href="tel:+12285550123">Call</a>
+  <a class="btn btn-primary" href="#quote">Free quote</a>
+</div>
+
+<script>
+/* ===========================================================
+   EDIT THIS BLOCK: your business details live here.
+   Everything on the page updates from these values.
+   =========================================================== */
+const CONFIG = {
+  name: "Good Ground Lawn Co.",
+  phoneDisplay: "(228) 555-0123",
+  phoneE164: "+12285550123",          // +1 then 10 digits, no spaces
+  email: "hello@example.com",
+  city: "Ocean Springs",
+  state: "MS",
+  areas: ["Ocean Springs", "Gulfport", "Biloxi", "D'Iberville", "Long Beach", "Gautier", "Vancleave"],
+  siteUrl: "https://eloraradianceco-art.github.io/goodgroundlawnco/",
+  formEndpoint: "",                    // Paste your Formspree URL, e.g. "https://formspree.io/f/abcdwxyz". Blank = opens an email instead.
+  showFoundingOffer: true,             // Set false when founding spots are full
+  insured: false                       // Set true once your liability policy is active
+};
+
+(function () {
+  const $all = (s) => document.querySelectorAll(s);
+  $all('[data-biz="name"]').forEach(el => el.textContent = CONFIG.name);
+  $all('[data-biz="phone"]').forEach(el => el.textContent = CONFIG.phoneDisplay);
+  $all('[data-biz="email"]').forEach(el => el.textContent = CONFIG.email);
+  $all('[data-biz="tel-link"]').forEach(el => el.href = "tel:" + CONFIG.phoneE164);
+  $all('[data-biz="email-link"]').forEach(el => el.href = "mailto:" + CONFIG.email);
+  const areas = document.querySelector('[data-biz="areas"]');
+  if (areas) areas.innerHTML = CONFIG.areas.map(a => "<li>" + a.replace(/</g, "&lt;") + "</li>").join("");
+  const offer = document.querySelector('[data-biz="offer"]');
+  if (offer && !CONFIG.showFoundingOffer) offer.remove();
+  const ins = document.querySelector('[data-biz="insured-chip"]');
+  if (ins && CONFIG.insured) ins.hidden = false;
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Structured data for Google (LocalBusiness)
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": CONFIG.name,
+    "description": "Premium residential and commercial lawn care, leaf cleanup, pine straw and seasonal services on the Mississippi Gulf Coast.",
+    "url": CONFIG.siteUrl,
+    "telephone": CONFIG.phoneE164,
+    "email": CONFIG.email,
+    "address": { "@type": "PostalAddress", "addressLocality": CONFIG.city, "addressRegion": CONFIG.state, "addressCountry": "US" },
+    "areaServed": CONFIG.areas.map(a => ({ "@type": "City", "name": a + ", " + CONFIG.state })),
+    "priceRange": "$$",
+    "slogan": "Faithful work. Good ground."
+  };
+  const s = document.createElement("script");
+  s.type = "application/ld+json";
+  s.textContent = JSON.stringify(ld);
+  document.head.appendChild(s);
+
+  // Mobile menu
+  const btn = document.querySelector(".menu-btn"), links = document.getElementById("links");
+  btn.addEventListener("click", () => {
+    const open = links.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open);
+  });
+  links.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+    links.classList.remove("open"); btn.setAttribute("aria-expanded", "false");
+  }));
+
+  // Plan buttons preselect the service dropdown
+  const svc = document.getElementById("f-service");
+  $all("[data-plan]").forEach(b => b.addEventListener("click", () => { svc.value = b.dataset.plan + " plan"; }));
+
+  // Quote form: Formspree if set, otherwise opens an email
+  const form = document.getElementById("quote-form"), msg = document.getElementById("form-msg");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const req = ["name", "phone", "address"].filter(n => !form.elements[n].value.trim());
+    if (req.length) { msg.style.color = "#a33"; msg.textContent = "Please add your name, phone and property address."; form.elements[req[0]].focus(); return; }
+    if (form.elements["_gotcha"].value) return;
+    const data = new FormData(form);
+    if (CONFIG.formEndpoint) {
+      msg.style.color = ""; msg.textContent = "Sending...";
+      try {
+        const r = await fetch(CONFIG.formEndpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
+        if (!r.ok) throw new Error();
+        form.reset(); msg.style.color = "var(--moss)";
+        msg.textContent = "Thank you! We'll reach out within one business day to set up your walk-through.";
+      } catch {
+        msg.style.color = "#a33";
+        msg.textContent = "Something went wrong. Please call or text " + CONFIG.phoneDisplay + ".";
+      }
+    } else {
+      const lines = [];
+      data.forEach((v, k) => { if (k !== "_gotcha" && v) lines.push(k.replace("_", " ") + ": " + v); });
+      location.href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent("Quote request - " + CONFIG.name) + "&body=" + encodeURIComponent(lines.join("\n"));
+      msg.style.color = "var(--moss)"; msg.textContent = "Opening your email app to send the request...";
+    }
+  });
+})();
+</script>
+</body>
+</html>

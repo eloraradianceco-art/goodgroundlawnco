@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://eloraradianceco-art.github.io/goodgroundlawnco/sitemap.xml
