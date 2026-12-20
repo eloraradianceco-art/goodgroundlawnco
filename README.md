@@ -1,53 +1,65 @@
 # Good Ground Lawn Co. website
 
-A single-page static site for GitHub Pages. No build step and no dependencies.
+Static site for GitHub Pages with online booking. No build step.
+
+Live: https://eloraradianceco-art.github.io/goodgroundlawnco/
 
 ## Files
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The whole site: content, styles and script |
-| `404.html` | Shown for broken links |
-| `sitemap.xml` | Tells Google which page to index |
-| `robots.txt` | Points search engines to the sitemap |
+| `config.js` | **All settings**: business details, plan prices, booking hours and services. Edit this first. |
+| `index.html` | Home page |
+| `booking.html` | Online booking: walk-throughs, one-time services, plan starts |
+| `admin.html` | Bookings dashboard for the two of you (works once Supabase is connected; hidden from Google) |
+| `styles.css` | Shared look for every page |
+| `supabase/schema.sql` | Database setup for when you move bookings to Supabase |
+| `404.html`, `sitemap.xml`, `robots.txt` | Broken-link page and search engine files |
 
-## 1. Edit your details (5 minutes)
+## 1. Edit your details (config.js)
 
-Open `index.html` and change these:
+- Name, phone, email, service areas.
+- `plans`: monthly prices. The home page and booking page both read these.
+- `formEndpoint`: your Formspree URL (see step 2). Quote forms and booking requests are emailed here.
+- `showFoundingOffer`, `insured`: on/off switches.
+- `booking`: hours, days closed, blackout dates, how far ahead people can book, and which one-time services are bookable (`available: true/false`).
 
-1. **The `CONFIG` block near the bottom.** Name, phone, email, service areas, site URL, form endpoint, and the `showFoundingOffer` and `insured` switches. The name, phone, email and areas on the whole page update from here.
-2. **The `<head>` at the top.** Update `<title>`, `meta description`, `canonical` and `og:` tags if the name or URL changes. Search engines read these before the script runs.
-3. **Prices.** Search for `$130`, `$215`, `$295` and `$45` if your pricing changes.
-4. **Seasonal services.** Delete any service card you don't offer yet. Cards tagged "Booking now" are the ones available today.
-5. **Insurance.** Leave `insured: false` until your liability policy is active, then set it to `true` to show the "Fully insured" badge.
+Also update the `<title>` and description tags at the top of `index.html` and `booking.html` if the name changes.
 
-The site URL is set to `https://eloraradianceco-art.github.io/goodgroundlawnco/` in `index.html` (canonical, `og:url`, `CONFIG.siteUrl`), `sitemap.xml` and `robots.txt`. If the repo name or domain changes, update all five spots.
-
-## 2. Turn on the quote form (Formspree, free tier)
+## 2. Turn on email notifications (Formspree, free)
 
 1. Create a free account at formspree.io and make a new form.
-2. Copy the form URL (looks like `https://formspree.io/f/abcdwxyz`).
-3. Paste it into `formEndpoint` in the `CONFIG` block.
+2. Paste the form URL into `formEndpoint` in `config.js`.
 
-Until you do, the form opens the visitor's email app with their answers filled in.
+Until you do, the quote form and booking requests open the visitor's email app instead.
 
-## 3. Publish on GitHub Pages (works from an iPad)
+## 3. How booking works today ("request" mode)
 
-1. Repository: `eloraradianceco-art/goodgroundlawnco` (public). To change files later, open one, tap the pencil icon, edit, and commit.
-2. Go to **Settings > Pages**. Under "Build and deployment", choose **Deploy from a branch**, branch `main`, folder `/ (root)`. Save.
-3. In 1 to 2 minutes the site is live at `https://eloraradianceco-art.github.io/goodgroundlawnco/`.
+- Customers choose a booking type, details, a day and a time, and their contact info.
+- The request is emailed to you. You confirm by text or call, and add it to your own calendar.
+- Taken times aren't hidden yet, because there's no database. Confirm before you commit.
+- Sundays and the blackout dates in `config.js` are closed. Earliest booking is tomorrow.
 
-## 4. Custom domain (optional, about $12/year)
+## 4. Switching to Supabase (when you're ready)
 
-1. Buy the domain (for example `goodgroundlawn.com`) from any registrar.
-2. In **Settings > Pages > Custom domain**, enter it and save. GitHub creates a `CNAME` file.
-3. At your registrar, add the DNS records GitHub shows you (four `A` records for the root domain and a `CNAME` for `www`).
-4. Tick **Enforce HTTPS** once it's available.
-5. Update `siteUrl`, the `canonical` and `og:url` tags, `sitemap.xml` and `robots.txt` to the new domain.
+This hides taken times, holds the slot instantly, and turns on `admin.html`.
 
-## 5. After launch
+1. Create a new Supabase project (for example `good-ground-lawn`).
+2. Open **SQL Editor**, paste all of `supabase/schema.sql`, and run it.
+3. **Authentication > Users > Add user**: create a login (email + password) for each partner.
+4. **Authentication > Sign In / Providers**: turn off "Allow new users to sign up".
+5. In the SQL Editor, add each partner's email to the admins list:
+   `insert into public.admins (email) values ('you@example.com');`
+6. **Project Settings > API**: copy the Project URL and the anon/publishable key.
+7. In `config.js`, set `backend: "supabase"`, `supabaseUrl` and `supabaseAnonKey`. The anon key is safe in public code; the database rules only let visitors see busy times and create bookings.
+8. Sign in at `/admin.html` to see, confirm, complete or cancel bookings and add private notes.
 
-- Submit the sitemap in Google Search Console.
-- Create a Google Business Profile and link it to the site.
-- Add real before/after photos once you have them (put them in an `images/` folder and add a section).
-- Update `lastmod` in `sitemap.xml` whenever you make a big content change.
+Keep `formEndpoint` set so you still get an email for every new booking.
+
+## 5. Publishing changes
+
+GitHub Pages redeploys automatically a minute after each commit to `main`. One-time setup: **Settings > Pages > Deploy from a branch > `main` / `(root)`**.
+
+## 6. Custom domain (optional)
+
+Buy a domain, add it in **Settings > Pages > Custom domain**, add GitHub's DNS records at your registrar, and enable HTTPS. Then update `siteUrl` in `config.js`, the canonical and `og:url` tags in `index.html` and `booking.html`, `sitemap.xml` and `robots.txt`.

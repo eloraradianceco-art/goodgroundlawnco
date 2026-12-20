@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bookings Admin | Good Ground Lawn Co.</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1f3d2b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f3d2b'/%3E%3Cpath d='M32 46V26' stroke='%23f6f1e7' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M32 30c0-8 6-13 14-13 0 8-6 13-14 13zM32 34c0-7-5-11-12-11 0 7 5 11 12 11z' fill='%23c9a24a'/%3E%3Cpath d='M14 48h36' stroke='%23f6f1e7' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<style>
+  body{background:var(--cream)}
+  .admin{padding:32px 0 80px}
+  .box{max-width:420px;margin:40px auto;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+  .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:18px}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap}
+  .tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+  .tab[aria-pressed="true"]{background:var(--green);color:var(--cream);border-color:var(--green)}
+  .day{margin:22px 0 8px;font-family:var(--serif);color:var(--green);font-size:1.2rem}
+  .bk{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px;display:grid;gap:6px}
+  .bk-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+  .bk-time{font-weight:700;font-size:1.05rem}
+  .pill{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:3px 10px;border-radius:999px;background:var(--line)}
+  .pill.pending{background:#f9dca4}.pill.confirmed{background:#caecc8}.pill.completed{background:#cce3fd}.pill.cancelled,.pill.no_show{background:#f9bebe}
+  .bk a{font-weight:600}
+  .bk-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+  .bk-actions select,.bk-actions input{width:auto;padding:8px 10px;font-size:.92rem}
+  .bk-actions input{flex:1;min-width:160px}
+  .small{font-size:.9rem;color:var(--muted)}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.9rem}
+  .stat b{font-family:var(--serif);font-size:1.3rem;color:var(--green);display:block}
+</style>
+</head>
+<body>
+<main class="admin wrap">
+  <div id="setup" class="box" hidden>
+    <h1 style="font-size:1.6rem">Bookings admin isn't connected yet</h1>
+    <p>Booking requests are being emailed to you for now. To manage bookings here, create the Supabase project, run <code>supabase/schema.sql</code>, then set <code>backend: "supabase"</code>, <code>supabaseUrl</code> and <code>supabaseAnonKey</code> in <code>config.js</code>. Steps are in the README.</p>
+    <p><a href="./">Back to the site</a></p>
+  </div>
+
+  <form id="login" class="box" hidden>
+    <h1 style="font-size:1.6rem">Bookings admin</h1>
+    <div class="field"><label for="a-email">Email</label><input id="a-email" type="email" autocomplete="username" required></div>
+    <div class="field"><label for="a-pass">Password</label><input id="a-pass" type="password" autocomplete="current-password" required></div>
+    <button class="btn btn-dark" type="submit">Sign in</button>
+    <p class="err" id="login-err" style="color:#a33;font-weight:600;margin-top:12px"></p>
+  </form>
+
+  <section id="app" hidden>
+    <div class="bar">
+      <h1 style="font-size:1.8rem;margin:0">Bookings</h1>
+      <div style="display:flex;gap:8px"><button class="btn btn-line" id="refresh" style="padding:8px 16px;background:#fff;border-color:var(--line)">Refresh</button><button class="btn btn-dark" id="logout" style="padding:8px 16px">Sign out</button></div>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="tabs" role="group" aria-label="Filter">
+      <button class="tab" data-f="upcoming" aria-pressed="true">Upcoming</button>
+      <button class="tab" data-f="pending" aria-pressed="false">Needs confirming</button>
+      <button class="tab" data-f="past" aria-pressed="false">Past 30 days</button>
+      <button class="tab" data-f="cancelled" aria-pressed="false">Cancelled</button>
+    </div>
+    <div id="list"><p class="small">Loading...</p></div>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function () {
+  const C = window.CONFIG, B = C.booking, TZ = C.timezone || "America/Chicago";
+  const $ = (s) => document.querySelector(s), $all = (s) => document.querySelectorAll(s);
+  const esc = (t) => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  if (B.backend !== "supabase" || !B.supabaseUrl || !B.supabaseAnonKey || !window.supabase) { $("#setup").hidden = false; return; }
+
+  const sb = window.supabase.createClient(B.supabaseUrl, B.supabaseAnonKey);
+  let filter = "upcoming", rows = [];
+  const dayFmt = new Intl.DateTimeFormat("en-US", { timeZone: TZ, weekday: "long", month: "long", day: "numeric" });
+  const timeFmt = new Intl.DateTimeFormat("en-US", { timeZone: TZ, hour: "numeric", minute: "2-digit" });
+  const typeLabel = (t) => (B.types[t] && B.types[t].label) || t;
+
+  async function init() {
+    const { data } = await sb.auth.getSession();
+    if (data.session) { $("#app").hidden = false; $("#login").hidden = true; load(); }
+    else { $("#login").hidden = false; $("#app").hidden = true; }
+  }
+  $("#login").addEventListener("submit", async (e) => {
+    e.preventDefault(); $("#login-err").textContent = "";
+    const { error } = await sb.auth.signInWithPassword({ email: $("#a-email").value, password: $("#a-pass").value });
+    if (error) $("#login-err").textContent = "Sign-in failed. Check your email and password.";
+    else init();
+  });
+  $("#logout").addEventListener("click", async () => { await sb.auth.signOut(); init(); });
+  $("#refresh").addEventListener("click", () => load());
+  $all(".tab").forEach(t => t.addEventListener("click", () => { filter = t.dataset.f; $all(".tab").forEach(x => x.setAttribute("aria-pressed", x === t)); load(); }));
+
+  async function load() {
+    $("#list").innerHTML = '<p class="small">Loading...</p>';
+    const now = new Date(), past = new Date(now.getTime() - 30 * 86400000).toISOString();
+    let q = sb.from("bookings").select("*");
+    if (filter === "upcoming") q = q.gte("end_at", now.toISOString()).in("status", ["pending", "confirmed"]).order("start_at");
+    if (filter === "pending") q = q.eq("status", "pending").gte("start_at", now.toISOString()).order("start_at");
+    if (filter === "past") q = q.lt("start_at", now.toISOString()).gte("start_at", past).order("start_at", { ascending: false });
+    if (filter === "cancelled") q = q.in("status", ["cancelled", "no_show"]).order("start_at", { ascending: false }).limit(100);
+    const { data, error } = await q;
+    if (error) { $("#list").innerHTML = '<p class="small" style="color:#a33">Could not load bookings. Make sure your email is in the admins table.</p>'; return; }
+    rows = data; render(); stats();
+  }
+  async function stats() {
+    const now = new Date(), week = new Date(now.getTime() + 7 * 86400000).toISOString();
+    const { data } = await sb.from("bookings").select("status,start_at").gte("start_at", now.toISOString()).lte("start_at", week).in("status", ["pending", "confirmed"]);
+    const d = data || [];
+    $("#stats").innerHTML = `<div class="stat"><b>${d.length}</b>next 7 days</div><div class="stat"><b>${d.filter(x => x.status === "pending").length}</b>need confirming</div>`;
+  }
+  function render() {
+    if (!rows.length) { $("#list").innerHTML = '<p class="small" style="margin-top:18px">Nothing here.</p>'; return; }
+    let html = "", lastDay = "";
+    rows.forEach(r => {
+      const s = new Date(r.start_at), e = new Date(r.end_at), day = dayFmt.format(s);
+      if (day !== lastDay) { html += `<h2 class="day">${day}</h2>`; lastDay = day; }
+      const digits = (r.phone || "").replace(/\D/g, "");
+      html += `<article class="bk" data-id="${r.id}">
+        <div class="bk-top"><span class="bk-time">${timeFmt.format(s)} - ${timeFmt.format(e)}</span><span class="pill ${r.status}">${r.status.replace("_", " ")}</span></div>
+        <div><strong>${esc(typeLabel(r.booking_type))}</strong>${r.service ? " &middot; " + esc(r.service) : ""}${r.plan ? " &middot; " + esc(r.plan) + " plan" : ""}</div>
+        <div>${esc(r.name)} &middot; <a href="tel:${digits}">${esc(r.phone)}</a> &middot; <a href="sms:${digits}">Text</a>${r.email ? ' &middot; <a href="mailto:' + esc(r.email) + '">Email</a>' : ""} <span class="small">(prefers ${esc(r.contact_pref || "text")})</span></div>
+        <div><a href="https://maps.google.com/?q=${encodeURIComponent(r.address)}" target="_blank" rel="noopener">${esc(r.address)}</a> <span class="small">&middot; ${esc(r.lot_size || "lot size unknown")}</span></div>
+        ${r.notes ? `<div class="small">Customer notes: ${esc(r.notes)}</div>` : ""}
+        <div class="bk-actions">
+          <select aria-label="Status">${["pending", "confirmed", "completed", "cancelled", "no_show"].map(st => `<option value="${st}" ${st === r.status ? "selected" : ""}>${st.replace("_", " ")}</option>`).join("")}</select>
+          <input aria-label="Admin notes" placeholder="Private notes (price quoted, gate code...)" value="${esc(r.admin_notes)}">
+          <button class="btn btn-dark save" style="padding:8px 14px">Save</button>
+        </div>
+      </article>`;
+    });
+    $("#list").innerHTML = html;
+    $all(".save").forEach(b => b.addEventListener("click", async () => {
+      const card = b.closest(".bk");
+      b.disabled = true; b.textContent = "Saving...";
+      const { error } = await sb.from("bookings").update({ status: card.querySelector("select").value, admin_notes: card.querySelector("input").value || null }).eq("id", card.dataset.id);
+      b.disabled = false; b.textContent = error ? "Error" : "Saved";
+      if (!error) setTimeout(load, 600);
+    }));
+  }
+  init();
+})();
+</script>
+</body>
+</html>
