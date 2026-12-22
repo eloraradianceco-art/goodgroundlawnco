@@ -88,7 +88,7 @@
         <h2>Same price range. A different standard.</h2>
         <p class="lead">Most Gulf Coast yards pay $40&ndash;60 for a mow, trim and blow. Here's what <span data-biz="cut-price">$50&ndash;55</span> gets you with us.</p>
       </div>
-      <div class="plan-scroll">
+      <div class="plan-scroll compare-scroll">
         <table class="compare-table">
           <caption class="skip">What's included compared with a typical mow</caption>
           <thead><tr><th scope="col">Every visit</th><th scope="col">Typical mow</th><th scope="col" class="rec">Good Ground</th></tr></thead>
@@ -113,7 +113,7 @@
         <h2>Year-round plans</h2>
         <p class="lead">Most yards are <span data-biz="cut-price">$50&ndash;55</span> a cut. Plans lock in that rate all year on autopay, with weekly visits in the growing season and biweekly in winter.</p>
       </div>
-      <div class="plan-scroll">
+      <div class="plan-scroll plans-wrap">
         <table class="plan-table">
           <caption class="skip">Compare lawn care plans</caption>
           <thead>
@@ -144,7 +144,7 @@
           </tfoot>
         </table>
       </div>
-      <p class="fine scroll-hint">Swipe the table to compare all three plans.</p>
+      <div class="plan-cards" id="plan-cards"></div>
       <p class="fine" style="margin-top:20px">Smaller and larger lots are priced after a free walk-through. Individual cuts start at $<span data-biz="cut-from">45</span>. HOA and commercial properties get a written proposal.</p>
     </div>
   </section>
@@ -313,6 +313,35 @@ const CONFIG = window.CONFIG;
   $all("[data-pervisit]").forEach(el => { const p = CONFIG.plans[el.dataset.pervisit]; if (p && p.visitsPerYear) el.textContent = Math.round(p.price * 12 / p.visitsPerYear); });
   $all('[data-biz="cut-price"]').forEach(el => el.textContent = CONFIG.cutPrice.replace("-", "\u2013"));
   $all('[data-biz="cut-from"]').forEach(el => el.textContent = CONFIG.cutFrom);
+
+  // Phone layout: build one card per plan from the comparison table (single source of truth)
+  (function () {
+    const table = document.querySelector(".plan-table"), wrap = document.getElementById("plan-cards");
+    if (!table || !wrap) return;
+    const heads = table.querySelectorAll("thead th"), rows = table.querySelectorAll("tbody tr"), foot = table.querySelectorAll("tfoot td");
+    let html = "";
+    for (let i = 1; i < heads.length; i++) {
+      const rec = heads[i].classList.contains("rec");
+      const tag = heads[i].querySelector(".rec-tag");
+      const items = [];
+      rows.forEach(r => {
+        const label = r.querySelector("th").textContent.trim(), cell = r.children[i];
+        if (cell.querySelector(".no")) return;
+        const detail = cell.querySelector(".yes") ? "" : cell.textContent.trim();
+        items.push(`<li><span class="yes" aria-hidden="true"></span><span>${esc(label)}${detail ? `<small>${esc(detail)}</small>` : ""}</span></li>`);
+      });
+      const btn = foot[i] ? foot[i].querySelector("a") : null;
+      html += `<article class="plan-card${rec ? " rec" : ""}">
+        ${tag ? `<span class="rec-tag">${esc(tag.textContent)}</span>` : ""}
+        <div class="pc-head"><h3>${esc(heads[i].querySelector(".plan-name").textContent)}</h3>
+          <div class="pc-price">${heads[i].querySelector(".plan-price").innerHTML}</div></div>
+        <p class="per-visit">${heads[i].querySelector(".per-visit").textContent}</p>
+        <ul>${items.join("")}</ul>
+        ${btn ? `<a class="btn ${rec ? "btn-dark" : "btn-ghost"}" href="${btn.getAttribute("href")}">${esc(btn.textContent)}</a>` : ""}
+      </article>`;
+    }
+    wrap.innerHTML = html;
+  })();
 
   // Highlight the current month in the seasonal calendar
   const m = Number(new Intl.DateTimeFormat("en-US", { timeZone: CONFIG.timezone, month: "numeric" }).format(new Date()));

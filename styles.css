@@ -133,8 +133,6 @@ header{position:sticky;top:0;z-index:50;background:rgba(250,250,247,.95);backdro
 .no{color:#a4aaa3}
 .plan-table tfoot td{border-bottom:0;padding:22px 18px}
 .plan-table tfoot .btn{width:100%}
-.scroll-hint{display:none}
-@media (max-width:760px){.scroll-hint{display:block;margin-top:10px}}
 
 /* ---------- Seasonal calendar ---------- */
 .cal{font-family:var(--sans);border-top:2px solid var(--turf)}
@@ -248,3 +246,28 @@ footer a{color:var(--paper)}
 .compare-table .rec{background:#f1f5ef;color:var(--turf);font-weight:700}
 .compare-table thead .rec{background:var(--turf);color:var(--paper)}
 .compare-sec{border-top:1px solid var(--line)}
+
+/* ---------- Phone: plan cards instead of a sideways table ---------- */
+.plan-cards{display:none}
+@media (max-width:760px){
+  .plan-scroll.plans-wrap{display:none}
+  .plan-cards{display:grid;gap:16px}
+  .plan-card{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--turf);border-radius:var(--radius);padding:22px 20px 20px;font-family:var(--sans)}
+  .plan-card.rec{border:2px solid var(--turf);border-top-width:3px;background:#fff}
+  .plan-card .rec-tag{margin-bottom:12px}
+  .pc-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .pc-head h3{margin:0;font-size:1.35rem;font-stretch:118%;font-weight:800}
+  .pc-price{font-family:var(--display);font-stretch:110%;font-weight:800;font-size:1.9rem;color:var(--turf);line-height:1;white-space:nowrap}
+  .pc-price small{font-size:.9rem;font-weight:600;color:var(--muted)}
+  .plan-card .per-visit{margin:6px 0 14px;text-align:right}
+  .plan-card ul{list-style:none;padding:0;margin:0 0 18px;border-top:1px solid var(--line)}
+  .plan-card li{display:flex;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line);font-size:.98rem}
+  .plan-card li .yes{flex:none;width:13px;height:7px;transform:rotate(-45deg) translateY(-2px)}
+  .plan-card li small{display:block;color:var(--muted);font-size:.88rem;margin-top:2px}
+  .plan-card .btn{width:100%}
+  /* comparison table fits the screen */
+  .compare-table{min-width:0;table-layout:fixed}
+  .compare-table th,.compare-table td{padding:12px 8px;font-size:.88rem}
+  .compare-table th:first-child,.compare-table td:first-child{width:50%;padding-left:0}
+  .compare-scroll{margin:0;padding:0;overflow:visible}
+}
