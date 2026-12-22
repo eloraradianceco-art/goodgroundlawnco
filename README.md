@@ -19,7 +19,8 @@ Live: https://eloraradianceco-art.github.io/goodgroundlawnco/
 ## 1. Edit your details (config.js)
 
 - Name, phone, email, service areas.
-- `plans`: monthly prices. The home page and booking page both read these.
+- `cutPrice` and `cutFrom`: the single-cut price shown on the site ("Most yards $50-55 a cut", "cuts start at $45").
+- `plans`: monthly prices and visits per year. The home page and booking page show both the monthly price and "about $X a visit".
 - `formEndpoint`: your Formspree URL (see step 2). Quote forms and booking requests are emailed here.
 - `showFoundingOffer`, `insured`: on/off switches.
 - `booking`: hours, days closed, blackout dates, how far ahead people can book, and which one-time services are bookable (`available: true/false`).

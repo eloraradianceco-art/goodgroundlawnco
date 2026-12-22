@@ -293,7 +293,7 @@
   $("#b-service").innerHTML = svcOpts.map(o => `<option ${o.name === state.service ? "selected" : ""}>${esc(o.name)}</option>`).join("");
   $("#plan-choices").innerHTML = Object.entries(C.plans).map(([k, p]) =>
     `<div class="choice"><input type="radio" name="plan" id="p-${k}" value="${k}" ${state.plan === k ? "checked" : ""}>
-     <label for="p-${k}"><strong>${esc(k)}</strong><span class="p">$${p.price}<small style="font-size:.9rem;color:var(--muted)">/mo</small></span><span>${esc(p.summary)}</span></label></div>`).join("");
+     <label for="p-${k}"><strong>${esc(k)}</strong><span class="p">$${p.price}<small style="font-size:.9rem;color:var(--muted)">/mo</small></span><span style="display:block;font-weight:600;color:var(--ink);margin-bottom:4px">About $${Math.round(p.price * 12 / (p.visitsPerYear || 12))} a visit</span><span>${esc(p.summary)}</span></label></div>`).join("");
   $all('input[name="plan"]').forEach(r => r.addEventListener("change", () => state.plan = r.value));
 
   // Step 3: days + times

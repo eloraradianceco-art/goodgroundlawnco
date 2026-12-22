@@ -21,11 +21,15 @@ window.CONFIG = {
   showFoundingOffer: true,             // false when founding spots are full
   insured: false,                      // true once the liability policy is active
 
-  // ---- Plan prices (monthly, typical 1/4-acre lot) ----
+  // ---- Pricing (typical 1/4-acre lot) ----
+  // Single-cut price range shown on the site. Local yards pay about $40-60 for mow, trim and blow.
+  cutPrice: "$50-55",
+  cutFrom: 45,                         // smallest lots
+  // Monthly plan prices. visitsPerYear is used to show "about $X a visit" next to each plan.
   plans: {
-    Essential: { price: 130, summary: "Biweekly mow, trim, edge and blow" },
-    Signature: { price: 215, summary: "Weekly in season, bed weeding, shrub trims" },
-    Estate:    { price: 295, summary: "Signature plus monthly detailing and priority storm cleanup" }
+    Essential: { price: 115, visitsPerYear: 26, summary: "Biweekly mow, trim, edge and blow" },
+    Signature: { price: 215, visitsPerYear: 45, summary: "Weekly in season, bed weeding, shrub trims" },
+    Estate:    { price: 295, visitsPerYear: 45, summary: "Signature plus monthly detailing and priority storm cleanup" }
   },
 
   // ---- Online booking ----
