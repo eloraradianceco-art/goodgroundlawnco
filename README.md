@@ -64,3 +64,7 @@ GitHub Pages redeploys automatically a minute after each commit to `main`. One-t
 ## 6. Custom domain (optional)
 
 Buy a domain, add it in **Settings > Pages > Custom domain**, add GitHub's DNS records at your registrar, and enable HTTPS. Then update `siteUrl` in `config.js`, the canonical and `og:url` tags in `index.html` and `booking.html`, `sitemap.xml` and `robots.txt`.
+
+## 7. After each update
+
+When you change `styles.css` or `config.js`, bump the `?v=` number on their links in `index.html`, `booking.html` and `admin.html` (for example `?v=20270115`). That makes phones load the new files instead of an old saved copy.
