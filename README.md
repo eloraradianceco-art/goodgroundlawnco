@@ -12,6 +12,7 @@ Live: https://eloraradianceco-art.github.io/goodgroundlawnco/
 | `index.html` | Home page |
 | `booking.html` | Online booking: walk-throughs, one-time services, plan starts |
 | `admin.html` | Bookings dashboard for the two of you (works once Supabase is connected; hidden from Google) |
+| `agreement.html` | Fill-and-sign service agreement for walk-throughs; makes a signed PDF on your device (hidden from Google) |
 | `styles.css` | Shared look for every page |
 | `supabase/schema.sql` | Database setup for when you move bookings to Supabase |
 | `404.html`, `sitemap.xml`, `robots.txt` | Broken-link page and search engine files |
@@ -56,6 +57,10 @@ This hides taken times, holds the slot instantly, and turns on `admin.html`.
 8. Sign in at `/admin.html` to see, confirm, complete or cancel bookings and add private notes.
 
 Keep `formEndpoint` set so you still get an email for every new booking.
+
+## Signing agreements
+
+Open `/agreement.html` on your phone or iPad at the walk-through (add it to your Home Screen). Fill it in, have the customer sign, sign it yourself, then text or email the PDF and save a copy. Nothing is stored on the website, so save the PDF before you leave the page. Offer a printed Notice of Cancellation too. If you change the terms, change them here and in the printable agreement doc.
 
 ## 5. Publishing changes
 

@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /admin.html
+Disallow: /agreement.html
 Disallow: /supabase/
 
 Sitemap: https://eloraradianceco-art.github.io/goodgroundlawnco/sitemap.xml

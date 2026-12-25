@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service Agreement | Good Ground Lawn Co.</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1E3B2A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231E3B2A'/%3E%3Cpath d='M32 46V26' stroke='%23FAFAF7' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M32 30c0-8 6-13 14-13 0 8-6 13-14 13zM32 34c0-7-5-11-12-11 0 7 5 11 12 11z' fill='%23C99A45'/%3E%3Cpath d='M14 48h36' stroke='%23FAFAF7' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261222b">
+<style>
+  body{background:var(--stone);padding-bottom:0}
+  .agr{max-width:760px;margin:0 auto;padding:36px 20px 80px}
+  .agr h1{font-size:clamp(2rem,6vw,3.1rem)}
+  .agr section{padding:0}
+  .agr form{padding:0;background:none;border:0;box-shadow:none}
+  .part{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin-bottom:16px}
+  .part h2{font-size:1.45rem;margin-bottom:.7em}
+  @media (max-width:560px){.part{padding:20px 18px}}
+  .pick{display:grid;gap:10px;margin-bottom:18px}
+  .pick input{position:absolute;opacity:0;width:1px;height:1px}
+  .pick label{display:block;border:2px solid var(--line);border-radius:6px;padding:14px 16px;margin:0;cursor:pointer;font-weight:400;line-height:1.45}
+  .pick label b{display:flex;justify-content:space-between;font-size:1.08rem;color:var(--turf)}
+  .pick input:checked + label{border-color:var(--turf);background:#f1f5ef;box-shadow:0 0 0 1px var(--turf)}
+  .pick input:focus-visible + label{outline:3px solid var(--straw);outline-offset:2px}
+  .check{display:flex;gap:12px;align-items:flex-start;font-family:var(--sans);font-size:.98rem;line-height:1.45;margin:0 0 14px;font-weight:500;cursor:pointer}
+  .check input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--turf)}
+  .terms{padding-left:1.3em;margin:0;font-size:1rem;line-height:1.55}
+  .terms li{margin-bottom:.7em}
+  .right{border:2px solid var(--turf);border-radius:6px;padding:16px 18px;font-weight:700;font-family:var(--sans);line-height:1.5;margin-bottom:16px}
+  .pay{font-family:var(--sans);background:#f1f5ef;border-radius:6px;padding:14px 16px;margin:4px 0 0;font-weight:600}
+  .sig{border:2px solid #9aa39a;border-radius:6px;background:#fff;touch-action:none;width:100%;height:170px;display:block;cursor:crosshair}
+  .sig-row{display:flex;justify-content:space-between;align-items:center;margin:6px 0 18px}
+  .clear{background:none;border:0;font:600 .95rem var(--sans);color:var(--turf);text-decoration:underline;padding:10px 0;cursor:pointer}
+  details.notice{border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin-bottom:16px}
+  details.notice p{color:var(--ink)}
+  .err{font-family:var(--sans);font-weight:600;color:#A32F2F;min-height:1.4em;margin:14px 0 0}
+  .done .btn{width:100%;margin-bottom:12px}
+  .btn.big{width:100%;padding:18px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="./" aria-label="Good Ground Lawn Co. home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#1E3B2A"/><path d="M32 46V26" stroke="#FAFAF7" stroke-width="4" stroke-linecap="round"/><path d="M32 30c0-8 6-13 14-13 0 8-6 13-14 13zM32 34c0-7-5-11-12-11 0 7 5 11 12 11z" fill="#C99A45"/><path d="M14 48h36" stroke="#FAFAF7" stroke-width="4" stroke-linecap="round"/></svg>
+      <span data-biz="name">Good Ground Lawn Co.</span>
+    </a>
+  </div>
+</header>
+
+<main class="agr">
+  <div id="fill">
+    <h1>Service agreement</h1>
+    <p class="lead">Year-round lawn care at one flat monthly price. Fill it in together, then sign at the bottom.</p>
+    <form id="form" novalidate>
+      <div class="part">
+        <h2>Customer</h2>
+        <div class="field"><label for="name">Full name</label><input id="name" name="name" autocomplete="off"></div>
+        <div class="field"><label for="address">Service address</label><input id="address" name="address" autocomplete="off" placeholder="Street, city, ZIP"></div>
+        <div class="row">
+          <div class="field"><label for="phone">Mobile phone</label><input id="phone" name="phone" type="tel" autocomplete="off"></div>
+          <div class="field"><label for="email">Email (optional)</label><input id="email" name="email" type="email" autocomplete="off"></div>
+        </div>
+        <div class="field" style="margin:0"><label for="notes">Gate, pets, anything to watch for (optional)</label><textarea id="notes" name="notes" style="min-height:76px"></textarea></div>
+      </div>
+
+      <div class="part">
+        <h2>Plan and price</h2>
+        <div class="pick" id="plans" role="radiogroup" aria-label="Plan"></div>
+        <div class="row">
+          <div class="field"><label for="price">Regular monthly price ($)</label><input id="price" name="price" inputmode="decimal"></div>
+          <div class="field"><label for="day">Service day</label>
+            <select id="day" name="day"><option value="">Choose a day</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option></select></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="first">First visit</label><input id="first" name="first" type="date"></div>
+          <div class="field"><label for="until">10% off ends (founding clients)</label><input id="until" name="until" type="date" disabled></div>
+        </div>
+        <label class="check"><input type="checkbox" id="founding" name="founding"><span>Founding client: 10% off through the end date above</span></label>
+        <div class="field"><label for="addons">Add-ons, with prices (optional)</label><textarea id="addons" name="addons" style="min-height:76px"></textarea></div>
+        <p class="pay" id="pay" aria-live="polite">Choose a plan to see the monthly price.</p>
+      </div>
+
+      <div class="part">
+        <h2>Terms</h2>
+        <ol class="terms" id="terms"></ol>
+      </div>
+
+      <div class="part">
+        <h2>Right to cancel</h2>
+        <p class="right" id="right-text"></p>
+        <p style="font-family:var(--sans)">Last day to cancel under this notice: <strong id="deadline"></strong>, at midnight.</p>
+        <details class="notice"><summary>Read the Notice of Cancellation</summary><div id="notice-text"></div></details>
+        <label class="check"><input type="checkbox" id="c1"><span>My right to cancel was explained to me, and I'm receiving two copies of the Notice of Cancellation with this agreement.</span></label>
+        <label class="check" style="margin:0"><input type="checkbox" id="c2"><span>I agree to sign electronically and to receive my copy by text, email or download. I can ask for a paper copy at no charge.</span></label>
+      </div>
+
+      <div class="part">
+        <h2>Signatures</h2>
+        <label id="sl1">Customer signature</label>
+        <canvas class="sig" id="sig1" role="img" aria-labelledby="sl1"></canvas>
+        <div class="sig-row"><span class="fine">Sign with a finger or stylus</span><button type="button" class="clear" data-clear="0">Clear</button></div>
+        <div class="field"><label for="biz">Good Ground business address</label><input id="biz" name="biz" autocomplete="off" placeholder="Street, city, ZIP"><span class="fine">Goes on the cancellation notice. Remembered on this device only.</span></div>
+        <div class="field"><label for="rep">Good Ground representative</label><input id="rep" name="rep" autocomplete="off" placeholder="Your name"></div>
+        <label id="sl2">Good Ground signature</label>
+        <canvas class="sig" id="sig2" role="img" aria-labelledby="sl2"></canvas>
+        <div class="sig-row"><span class="fine">Date signed: <span id="today"></span></span><button type="button" class="clear" data-clear="1">Clear</button></div>
+        <button class="btn btn-dark big" type="submit">Finish and make the PDF</button>
+        <p class="err" id="err" role="alert"></p>
+      </div>
+    </form>
+  </div>
+
+  <div id="done" class="part done" hidden>
+    <h1 style="font-size:2rem" tabindex="-1" id="done-h">Signed</h1>
+    <p>The signed agreement and two copies of the Notice of Cancellation are in one PDF. Send it to the customer and save a copy for yourself before you leave this page. Nothing is stored on the website.</p>
+    <button type="button" class="btn btn-dark" id="share">Text or email the PDF</button>
+    <button type="button" class="btn btn-ghost" id="save">Save the PDF</button>
+    <button type="button" class="btn btn-line" id="again">Start a new agreement</button>
+    <p class="err" id="done-err" role="status"></p>
+  </div>
+</main>
+
+<script src="config.js?v=20261222b"></script>
+<script src="assets/jspdf.umd.min.js"></script>
+<script>
+(function () {
+  const C = window.CONFIG, $ = (s) => document.querySelector(s), f = $("#form").elements;
+  document.querySelectorAll('[data-biz="name"]').forEach(el => el.textContent = C.name);
+  const TZ = C.timezone || "America/Chicago";
+  const realPhone = C.phoneE164 !== "+12285550123" ? C.phoneDisplay : "", realEmail = C.email !== "hello@example.com" ? C.email : "";
+
+  /* ---------- Wording. Keep in step with the printable agreement. ---------- */
+  const PLANS = {
+    Essential: { what: "Mow, string trim, hard edge, blow off hard surfaces.", visits: "Every other week, all year (26 visits)." },
+    Signature: { what: "Everything in Essential, plus hand weeding in beds, shrub trimming twice a year and winter leaf cleanup on visits.", visits: "Weekly March to November, every other week December to February (about 45 visits)." },
+    Estate: { what: "Everything in Signature, plus monthly hedge detailing, first place in line after storms and a yard walk-through every quarter.", visits: "Weekly March to November, every other week December to February (about 45 visits)." }
+  };
+  const TERMS = [
+    ["Every visit.", "You get the same crew on your regular service day. We text when we're on the way and send a photo when we finish."],
+    ["Rain.", "If weather stops us, we reschedule within 48 hours and text you the new time. If storms continue, we come on the next safe day."],
+    ["Payment.", "The monthly price is the same all year, including winter. It's charged by autopay on the 1st of each month through a secure payment link. Please don't write a card number on this form. Sales tax is added only if the law requires it."],
+    ["Missed payments.", "If a payment fails, we'll text you. If it's still unpaid after 10 days, we pause service until it's caught up."],
+    ["Price changes.", "Your regular price is locked for the first 12 months. After that, it can go up once a year by no more than 5%, with 30 days' written notice."],
+    ["Length and cancelling.", "This agreement runs 12 months from your first visit, then month to month. Either of us can cancel at any time with 30 days' written notice. A text or email counts. There is no cancellation fee, and service and payments continue through the 30 days."],
+    ["Extra work.", "Anything outside your plan, including storm debris cleanup, is priced in writing first. We start only after you approve. A text counts."],
+    ["Access.", "Please leave gates unlocked, keep pets inside, and pick up toys, hoses and pet waste. If we can't get into an area, we'll service what we can reach and text you. That visit still counts."],
+    ["What we don't do.", "We don't spray weed killer, install plants or do tree work under this agreement. Weeds in beds are pulled by hand on Signature and Estate plans."],
+    ["Damage.", "If we damage something, tell us within 7 days and we'll repair it or make it right. We aren't responsible for hidden or unmarked items, such as sprinkler heads below the grass or shallow wires, or for damage that was already there."],
+    ["The whole agreement.", "This document is our full agreement. Changes must be in writing and accepted by both of us. Mississippi law applies."]
+  ];
+  // Federal wording (16 CFR 429.1). Do not reword.
+  const RIGHT = "You, the buyer, may cancel this transaction at any time prior to midnight of the third business day after the date of this transaction. See the attached notice of cancellation form for an explanation of this right.";
+  const notice = (addr, deadline) => [
+    "You may CANCEL this transaction, without any Penalty or Obligation, within THREE BUSINESS DAYS from the above date.",
+    "If you cancel, any property traded in, any payments made by you under the contract or sale, and any negotiable instrument executed by you will be returned within TEN BUSINESS DAYS following receipt by the seller of your cancellation notice, and any security interest arising out of the transaction will be cancelled.",
+    "If you cancel, you must make available to the seller at your residence, in substantially as good condition as when received, any goods delivered to you under this contract or sale, or you may, if you wish, comply with the instructions of the seller regarding the return shipment of the goods at the seller's expense and risk.",
+    "If you do make the goods available to the seller and the seller does not pick them up within 20 days of the date of your Notice of Cancellation, you may retain or dispose of the goods without any further obligation. If you fail to make the goods available to the seller, or if you agree to return the goods to the seller and fail to do so, then you remain liable for performance of all obligations under the contract.",
+    "To cancel this transaction, mail or deliver a signed and dated copy of this Cancellation Notice or any other written notice, or send a telegram, to " + C.name + ", at " + addr + ", NOT LATER THAN MIDNIGHT OF " + deadline + "."
+  ];
+
+  /* ---------- Dates ---------- */
+  const ymd = (d) => new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+  const utc = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d)); };
+  const iso = (d) => d.toISOString().slice(0, 10);
+  const long = (s) => utc(s).toLocaleDateString("en-US", { timeZone: "UTC", weekday: "long", month: "long", day: "numeric", year: "numeric" });
+  function nth(y, m, wd, n) { // n>0 = nth weekday, -1 = last
+    if (n > 0) { const first = new Date(Date.UTC(y, m, 1)); return iso(new Date(Date.UTC(y, m, 1 + ((wd - first.getUTCDay() + 7) % 7) + (n - 1) * 7))); }
+    const last = new Date(Date.UTC(y, m + 1, 0)); return iso(new Date(Date.UTC(y, m, last.getUTCDate() - ((last.getUTCDay() - wd + 7) % 7))));
+  }
+  function holidays(y) {
+    const out = [nth(y, 0, 1, 3), nth(y, 1, 1, 3), nth(y, 4, 1, -1), nth(y, 8, 1, 1), nth(y, 9, 1, 2), nth(y, 10, 4, 4)];
+    ["01-01", "06-19", "07-04", "11-11", "12-25"].forEach(x => { const s = y + "-" + x; out.push(s); if (utc(s).getUTCDay() === 0) out.push(iso(new Date(utc(s).getTime() + 864e5))); });
+    return out;
+  }
+  function cancelBy(s) { // third business day after signing: Sundays and federal holidays don't count
+    let d = utc(s), n = 0;
+    while (n < 3) { d = new Date(d.getTime() + 864e5); if (d.getUTCDay() !== 0 && !holidays(d.getUTCFullYear()).includes(iso(d))) n++; }
+    return iso(d);
+  }
+  window.__cancelBy = cancelBy;
+  const TODAY = ymd(new Date()), DEADLINE = cancelBy(TODAY);
+
+  /* ---------- Fill the page ---------- */
+  const esc = (t) => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  $("#plans").innerHTML = Object.entries(PLANS).map(([k, p]) => `<div><input type="radio" name="plan" id="p-${k}" value="${k}"><label for="p-${k}"><b><span>${k}</span><span>$${C.plans[k].price}/mo</span></b>${esc(p.what)} ${esc(p.visits)}</label></div>`).join("");
+  $("#terms").innerHTML = TERMS.map(t => `<li><strong>${esc(t[0])}</strong> ${esc(t[1])}</li>`).join("");
+  $("#right-text").textContent = RIGHT;
+  $("#deadline").textContent = long(DEADLINE);
+  $("#today").textContent = long(TODAY);
+  try { f.biz.value = localStorage.getItem("gg-biz-address") || ""; f.rep.value = localStorage.getItem("gg-rep") || ""; } catch (e) {}
+  const showNotice = () => $("#notice-text").innerHTML = "<p>Date of transaction: " + long(TODAY) + "</p>" + notice(f.biz.value.trim() || "[business address]", long(DEADLINE)).map(p => `<p>${esc(p)}</p>`).join("");
+
+  showNotice(); f.biz.addEventListener("input", showNotice);
+
+  const money = (n) => "$" + n.toFixed(2).replace(/\.00$/, "");
+  const priceNow = () => { const n = parseFloat(String(f.price.value).replace(/[^0-9.]/g, "")); return n > 0 ? n : 0; };
+  function showPay() {
+    const n = priceNow();
+    if (!n) { $("#pay").textContent = "Choose a plan to see the monthly price."; return; }
+    $("#pay").textContent = f.founding.checked && f.until.value
+      ? money(Math.round(n * 90) / 100) + " a month through " + long(f.until.value) + ", then " + money(n) + " a month."
+      : money(n) + " a month.";
+  }
+  document.querySelectorAll('input[name="plan"]').forEach(r => r.addEventListener("change", () => { f.price.value = C.plans[r.value].price; showPay(); }));
+  f.founding.addEventListener("change", () => {
+    f.until.disabled = !f.founding.checked;
+    if (f.founding.checked && !f.until.value) { const y = +TODAY.slice(0, 4); f.until.value = (TODAY.slice(5) >= "10-01" ? y + 1 : y) + "-11-30"; }
+    showPay();
+  });
+  ["price", "until"].forEach(n => f[n].addEventListener("input", showPay));
+
+  /* ---------- Signature pads ---------- */
+  const pads = ["#sig1", "#sig2"].map(sel => {
+    const c = $(sel), x = c.getContext("2d"); let strokes = [], cur = null;
+    const draw = () => {
+      const r = c.getBoundingClientRect(), k = window.devicePixelRatio || 1;
+      if (!r.width) return;
+      c.width = r.width * k; c.height = r.height * k; x.scale(k, k); x.lineWidth = 2.4; x.lineCap = x.lineJoin = "round"; x.strokeStyle = "#11203a";
+      strokes.forEach(s => { x.beginPath(); s.forEach((p, i) => i ? x.lineTo(p[0] * r.width, p[1] * r.height) : x.moveTo(p[0] * r.width, p[1] * r.height)); if (s.length === 1) x.lineTo(s[0][0] * r.width + .1, s[0][1] * r.height); x.stroke(); });
+    };
+    const at = (e) => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
+    c.addEventListener("pointerdown", e => { e.preventDefault(); c.setPointerCapture(e.pointerId); cur = [at(e)]; strokes.push(cur); draw(); });
+    c.addEventListener("pointermove", e => { if (cur) { cur.push(at(e)); draw(); } });
+    ["pointerup", "pointercancel"].forEach(n => c.addEventListener(n, () => cur = null));
+    window.addEventListener("resize", draw); draw();
+    return { signed: () => strokes.reduce((n, s) => n + s.length, 0) > 8, clear: () => { strokes = []; draw(); }, image: () => c.toDataURL("image/png"), ratio: () => c.width / c.height, el: c };
+  });
+  document.querySelectorAll("[data-clear]").forEach(b => b.addEventListener("click", () => pads[+b.dataset.clear].clear()));
+
+  /* ---------- PDF ---------- */
+  const plain = (t) => String(t).replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/[\u2013\u2014]/g, "-").replace(/[^\x20-\x7E\u00A0-\u00FF\n]/g, "");
+  function makePdf(d) {
+    const doc = new window.jspdf.jsPDF({ unit: "pt", format: "letter" }), W = 612, M = 54, w = W - M * 2; let y = M;
+    const room = (h) => { if (y + h > 792 - M) { doc.addPage(); y = M; } };
+    const text = (t, o = {}) => {
+      const s = o.size || 11, lh = s * 1.38; doc.setFont("helvetica", o.bold ? "bold" : "normal"); doc.setFontSize(s);
+      doc.splitTextToSize(plain(t), o.width || w).forEach(line => { room(lh); doc.text(line, M + (o.x || 0), y + s); y += lh; }); y += o.after ?? 6;
+    };
+    const head = (t) => { y += 8; room(50); text(t, { size: 14, bold: true, after: 4 }); };
+    const pair = (k, v) => {
+      doc.setFontSize(11); doc.setFont("helvetica", "normal");
+      const lines = doc.splitTextToSize(plain(v || "-"), w - 150); room(lines.length * 15.2 + 6);
+      doc.setFont("helvetica", "bold"); doc.text(k, M, y + 11); doc.setFont("helvetica", "normal");
+      lines.forEach((l, i) => doc.text(l, M + 150, y + 11 + i * 15.2)); y += lines.length * 15.2 + 3;
+    };
+    text("Lawn care service agreement", { size: 20, bold: true, after: 0 });
+    text(C.name + ", " + C.city + ", Mississippi", { after: 8 });
+    pair("Date", long(d.date)); pair("Customer", d.name); pair("Service address", d.address); pair("Phone", d.phone); pair("Email", d.email); pair("Property notes", d.notes);
+    pair("Good Ground", [d.bizAddress, realPhone, realEmail].filter(Boolean).join(", "));
+    head("Plan and price");
+    pair("Plan", d.plan + ". " + PLANS[d.plan].what); pair("Visits", PLANS[d.plan].visits); pair("Price", d.pay);
+    pair("Service day", d.day); pair("First visit", long(d.first)); pair("Add-ons", d.addons);
+    head("Terms");
+    TERMS.forEach((t, i) => text((i + 1) + ". " + t[0] + " " + t[1], { after: 5 }));
+    // Keep the right to cancel together with the signatures
+    if (y + 300 > 792 - M) { doc.addPage(); y = M; }
+    head("Right to cancel and signatures");
+    text(RIGHT, { bold: true, size: 11, after: 8 });
+    text("The customer confirmed that the right to cancel was explained, that two copies of the Notice of Cancellation come with this agreement, and that they agree to sign electronically.", { after: 10 });
+    [[0, "Customer", d.name], [1, C.name, d.rep]].forEach(([i, who, nm], c) => {
+      const x = M + c * (w / 2 + 6), bw = w / 2 - 6, r = pads[i].ratio(), ih = Math.min(70, bw / r), iw = ih * r;
+      doc.addImage(d.sigs[i], "PNG", x, y + 70 - ih, iw, ih); doc.setDrawColor(60); doc.line(x, y + 72, x + bw, y + 72);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(10.5); doc.text(plain(who), x, y + 86);
+      doc.setFont("helvetica", "normal"); doc.splitTextToSize(plain(nm), bw).slice(0, 2).forEach((l, j) => doc.text(l, x, y + 100 + j * 13));
+      doc.text("Signed " + long(d.date), x, y + 128);
+    });
+    y += 140; text("Signed electronically " + d.stamp + ".", { size: 9 });
+    for (let n = 1; n <= 2; n++) {
+      doc.addPage(); y = M;
+      text("Notice of Cancellation", { size: 18, bold: true, after: 2 }); text("Customer copy " + n + " of 2", { size: 10, after: 12 });
+      text("Date of transaction: " + long(d.date), { bold: true, after: 10 });
+      notice(d.bizAddress, long(cancelBy(d.date))).forEach(p => text(p, { bold: true, after: 10 }));
+      text("I HEREBY CANCEL THIS TRANSACTION.", { bold: true, after: 34 });
+      doc.setDrawColor(60); doc.line(M, y, M + 150, y); doc.line(M + 190, y, W - M, y); y += 4;
+      doc.setFontSize(10.5); doc.setFont("helvetica", "bold"); doc.text("Date", M, y + 11); doc.text("Buyer's signature", M + 190, y + 11);
+    }
+    return doc;
+  }
+
+  /* ---------- Finish ---------- */
+  let file = null;
+  const fail = (m, el) => { $("#err").textContent = m; if (el) { el.focus && el.focus(); el.scrollIntoView({ block: "center" }); } };
+  $("#form").addEventListener("submit", (e) => {
+    e.preventDefault(); $("#err").textContent = "";
+    const v = (n) => f[n].value.trim(), plan = document.querySelector('input[name="plan"]:checked');
+    if (!v("name")) return fail("Add the customer's full name.", f.name);
+    if (v("address").length < 5) return fail("Add the service address.", f.address);
+    if (v("phone").replace(/\D/g, "").length < 10) return fail("Add a 10-digit phone number.", f.phone);
+    if (!plan) return fail("Choose a plan.", $("#p-Essential"));
+    if (!priceNow()) return fail("Add the monthly price.", f.price);
+    if (!v("day")) return fail("Choose a service day.", f.day);
+    if (!v("first")) return fail("Pick the first visit date.", f.first);
+    if (v("first") < TODAY) return fail("The first visit can't be in the past.", f.first);
+    if (f.founding.checked && !v("until")) return fail("Pick the date the 10% off ends.", f.until);
+    if (!$("#c1").checked) return fail("The customer needs to confirm the right to cancel was explained.", $("#c1"));
+    if (!$("#c2").checked) return fail("The customer needs to agree to sign electronically.", $("#c2"));
+    if (!pads[0].signed()) return fail("The customer still needs to sign.", pads[0].el);
+    if (v("biz").length < 5) return fail("Add the Good Ground business address. The cancellation notice needs it.", f.biz);
+    if (!v("rep")) return fail("Add the Good Ground representative's name.", f.rep);
+    if (!pads[1].signed()) return fail("Good Ground still needs to sign.", pads[1].el);
+    try { localStorage.setItem("gg-biz-address", v("biz")); localStorage.setItem("gg-rep", v("rep")); } catch (x) {}
+    try {
+      const d = { name: v("name"), address: v("address"), phone: v("phone"), email: v("email"), notes: v("notes"), plan: plan.value, pay: $("#pay").textContent, day: v("day"), first: v("first"), addons: v("addons"), rep: v("rep"), date: TODAY, bizAddress: v("biz"),
+        sigs: pads.map(p => p.image()), stamp: new Intl.DateTimeFormat("en-US", { timeZone: TZ, dateStyle: "long", timeStyle: "short" }).format(new Date()) };
+      const blob = makePdf(d).output("blob");
+      file = new File([blob], "Good Ground agreement - " + d.name.replace(/[^\p{L}\p{N} ._-]/gu, "") + ".pdf", { type: "application/pdf" });
+    } catch (x) { return fail("The PDF couldn't be made. Your answers are still here, so try again."); }
+    $("#fill").hidden = true; $("#done").hidden = false; $("#done-h").textContent = "Signed by " + v("name"); $("#done-h").focus(); window.scrollTo(0, 0);
+    $("#share").hidden = !(navigator.canShare && navigator.canShare({ files: [file] }));
+  });
+  let saved = false;
+  $("#save").addEventListener("click", () => { const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); saved = true; });
+  $("#share").addEventListener("click", async () => {
+    try { await navigator.share({ files: [file], title: "Good Ground Lawn Co. service agreement" }); saved = true; $("#done-err").textContent = ""; }
+    catch (e) { if (e.name !== "AbortError") $("#done-err").textContent = "Sharing didn't open. Use Save the PDF, then attach it to a text or email."; }
+  });
+  $("#again").addEventListener("click", () => { if (saved || confirm("You haven't sent or saved this PDF yet. Leaving will erase it. Continue?")) { saved = true; location.reload(); } });
+  window.addEventListener("beforeunload", (e) => { if ((file && !saved) || (!file && f.name.value)) { if (!saved) { e.preventDefault(); e.returnValue = ""; } } });
+})();
+</script>
+</body>
+</html>

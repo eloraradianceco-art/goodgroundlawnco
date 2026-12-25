@@ -41,6 +41,7 @@
   <div id="setup" class="box" hidden>
     <h1 style="font-size:1.6rem">Bookings admin isn't connected yet</h1>
     <p>Booking requests are being emailed to you for now. To manage bookings here, create the Supabase project, run <code>supabase/schema.sql</code>, then set <code>backend: "supabase"</code>, <code>supabaseUrl</code> and <code>supabaseAnonKey</code> in <code>config.js</code>. Steps are in the README.</p>
+    <p><a href="agreement.html">Fill out a service agreement</a></p>
     <p><a href="./">Back to the site</a></p>
   </div>
 
@@ -55,7 +56,7 @@
   <section id="app" hidden>
     <div class="bar">
       <h1 style="font-size:1.8rem;margin:0">Bookings</h1>
-      <div style="display:flex;gap:8px"><button class="btn btn-line" id="refresh" style="padding:8px 16px;background:#fff;border-color:var(--line)">Refresh</button><button class="btn btn-dark" id="logout" style="padding:8px 16px">Sign out</button></div>
+      <div style="display:flex;gap:8px"><a class="btn btn-line" href="agreement.html" style="padding:8px 16px;background:#fff;border-color:var(--line)">New agreement</a><button class="btn btn-line" id="refresh" style="padding:8px 16px;background:#fff;border-color:var(--line)">Refresh</button><button class="btn btn-dark" id="logout" style="padding:8px 16px">Sign out</button></div>
     </div>
     <div class="stats" id="stats"></div>
     <div class="tabs" role="group" aria-label="Filter">
